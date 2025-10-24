@@ -1,0 +1,18 @@
+// FameSystems Space Station Solar System v1.0
+
+pin Sensor d0;
+
+const SolarPanelType = "StructureSolarPanelDual";
+
+const SensorModeDefault = 0;
+const SensorModeHorizontal = 1;
+const SensorModeVertical = 2;
+
+void Main() {
+	Sensor.Mode = SensorModeHorizontal;
+		
+    for(;;yield) {
+        DevicesOfType(SolarPanelType).Horizontal = Sensor.Horizontal - 180;
+        DevicesOfType(SolarPanelType).Vertical = 90 - Sensor.Vertical;
+    }
+}
