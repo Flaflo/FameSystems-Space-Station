@@ -15,14 +15,12 @@ if not exist "%compiler%" (
     echo [ERROR] Compiler not found: %compiler%
     popd
 	endlocal
-	pause
     exit /b 1
 )
 if not exist "%source_dir%" (
     echo [ERROR] Source directory missing: %source_dir%
     popd
 	endlocal
-	pause
     exit /b 1
 )
 if not exist "%out_dir%" mkdir "%out_dir%"
@@ -36,7 +34,6 @@ if not "%exitcode%"=="0" (
     echo [ERROR] Exit code: %exitcode%
     popd
     endlocal
-	pause
     exit /b %exitcode%
 )
 
@@ -52,5 +49,4 @@ if "%moved%"=="0" (
 
 popd
 endlocal
-pause
 exit /b 0

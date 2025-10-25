@@ -1,74 +1,51 @@
-beqz 1 21
+beqz 1 22
 yield
 push 400
-jal 35
+jal 31
 pop r0
-seq r0 r0 0
-beqz r0 8
+slt r1 r0 0
+beqz r1 8
 j 0
 push 1
-jal 22
+push r0
+jal 23
 beqz 1 18
 yield
-jal 55
-pop r0
-seq r0 r0 0
-beqz r0 17
+l r1 dr0 Reagents
+seq r1 r1 0
+beqz r1 17
 j 18
-j 10
+j 11
 push 0
-jal 22
+push r0
+jal 23
 j 0
 j 9999
-pop r1
+pop r2
+pop r3
 push ra
-move r2 0
-slt r3 r2 5
-beqz r3 33
-sdse r3 dr2
-beqz r3 30
-s dr2 Open r1
-add r3 r2 1
-move r2 r3
-j 25
+sdse r4 dr2
+beqz r4 29
+s dr2 Open r3
 pop ra
 j ra
-pop r1
+pop r2
 push ra
-move r2 0
-slt r3 r2 5
-beqz r3 50
-sdse r3 dr2
-beqz r3 47
-l r3 dr2 Reagents
-sge r3 r3 r1
-beqz r3 47
-move r15 1
-j 52
-add r3 r2 1
-move r2 r3
-j 38
-move r15 0
-j 52
-pop ra
-push r15
-j ra
-push ra
-move r1 0
-slt r2 r1 5
-beqz r2 69
-sdse r2 dr1
-l r3 dr1 Reagents
-sgt r3 r3 0
-and r2 r2 r3
-beqz r2 66
-move r15 1
-j 71
-add r2 r1 1
-move r1 r2
-j 57
-move r15 0
-j 71
+move r3 0
+slt r4 r3 5
+beqz r4 46
+sdse r4 dr3
+l r5 dr3 Reagents
+sge r5 r5 r2
+and r4 r4 r5
+beqz r4 43
+move r15 r3
+j 48
+add r4 r3 1
+move r3 r4
+j 34
+move r15 -1
+j 48
 pop ra
 push r15
 j ra
