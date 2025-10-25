@@ -2,7 +2,7 @@
 // Author: Flaflo
 
 const PIN_COUNT = 5;
-const REAGENTS_EXPORT_THRESHOLD = 230;
+const REAGENTS_EXPORT_THRESHOLD = 100;
 
 void Main() {
     while (true) {
