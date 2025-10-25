@@ -1,6 +1,6 @@
 beqz 1 22
 yield
-push 230
+push 100
 jal 31
 pop r0
 slt r1 r0 0

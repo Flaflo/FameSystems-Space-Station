@@ -1,13 +1,19 @@
-// FameSystems Space Station Greenhouse Cooling v1.0
+// FameSystems Space Station Greenhouse Controller v1.0
 
 pin Sensor d0;
 pin Cooler d1;
+pin Heater d2;
 
-const TemperatureThreshold = 300;
+// Temperatures in Kelvin
+const MIN_HEATER_TEMP = 294;
+const MIN_COOLER_TEMP = 300;
 
 void Main() {
-    for(;;yield) {
+    while (true) {
+        yield;
+		
 		// Regulate temperature
-        Cooler.On = Sensor.Temperature >= TemperatureThreshold;
+        Cooler.On = Sensor.Temperature >= MIN_COOLER_TEMP;
+		Heater.On = Sensor.Temperature <= MIN_HEATER_TEMP;
     }
 }
