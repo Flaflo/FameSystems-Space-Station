@@ -1,0 +1,9 @@
+alias Sensor d0
+alias Cooler d1
+beqz 1 8
+l r0 Sensor Temperature
+sge r0 r0 300
+s Cooler On r0
+yield
+j 2
+j 9999

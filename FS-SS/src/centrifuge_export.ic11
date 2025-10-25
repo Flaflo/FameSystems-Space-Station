@@ -1,0 +1,58 @@
+// FameSystems Space Station Centrifuge Export v1.0
+
+const PIN_COUNT = 5;
+const REAGENTS_EXPORT_THRESHOLD = 400;
+
+void Main() {
+    while (true) {
+        yield;
+
+        if (ReagentsAtLeast(REAGENTS_EXPORT_THRESHOLD) == 0) {
+            continue;
+		}
+
+        SetCentrifugesOpen(true);
+
+        while (true) {
+            yield;
+			
+            if (AnyReagentsLeft() == 0) {
+                break;
+			}
+        }
+
+        SetCentrifugesOpen(false);
+    }
+}
+
+void SetCentrifugesOpen(open) {
+    for (var p = 0; p < PIN_COUNT; p = p + 1) {
+        if (Pins[p].IsSet) {
+            Pins[p].Open = open;
+		}
+    }
+}
+
+real ReagentsAtLeast(limit) {
+    var total = 0;
+    for (var p = 0; p < PIN_COUNT; p = p + 1) {
+        if (Pins[p].IsSet) {
+            total = total + Pins[p].Reagents;
+            if (total >= limit) {
+                return 1;
+			}
+        }
+    }
+	
+    return 0;
+}
+
+real AnyReagentsLeft() {
+    for (var p = 0; p < PIN_COUNT; p = p + 1) {
+        if (Pins[p].IsSet & Pins[p].Reagents > 0) {
+            return 1;
+		}
+    }
+	
+    return 0;
+}

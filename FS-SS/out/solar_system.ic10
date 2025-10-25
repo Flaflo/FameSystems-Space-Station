@@ -1,0 +1,12 @@
+alias Sensor d0
+s Sensor Mode 1
+beqz 1 11
+l r0 Sensor Horizontal
+sub r0 r0 180
+sb -539224550 Horizontal r0
+l r0 Sensor Vertical
+sub r0 90 r0
+sb -539224550 Vertical r0
+yield
+j 2
+j 9999

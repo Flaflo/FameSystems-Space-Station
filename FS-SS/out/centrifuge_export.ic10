@@ -1,0 +1,74 @@
+beqz 1 21
+yield
+push 400
+jal 35
+pop r0
+seq r0 r0 0
+beqz r0 8
+j 0
+push 1
+jal 22
+beqz 1 18
+yield
+jal 55
+pop r0
+seq r0 r0 0
+beqz r0 17
+j 18
+j 10
+push 0
+jal 22
+j 0
+j 9999
+pop r1
+push ra
+move r2 0
+slt r3 r2 5
+beqz r3 33
+sdse r3 dr2
+beqz r3 30
+s dr2 Open r1
+add r3 r2 1
+move r2 r3
+j 25
+pop ra
+j ra
+pop r1
+push ra
+move r2 0
+slt r3 r2 5
+beqz r3 50
+sdse r3 dr2
+beqz r3 47
+l r3 dr2 Reagents
+sge r3 r3 r1
+beqz r3 47
+move r15 1
+j 52
+add r3 r2 1
+move r2 r3
+j 38
+move r15 0
+j 52
+pop ra
+push r15
+j ra
+push ra
+move r1 0
+slt r2 r1 5
+beqz r2 69
+sdse r2 dr1
+l r3 dr1 Reagents
+sgt r3 r3 0
+and r2 r2 r3
+beqz r2 66
+move r15 1
+j 71
+add r2 r1 1
+move r1 r2
+j 57
+move r15 0
+j 71
+pop ra
+push r15
+j ra
