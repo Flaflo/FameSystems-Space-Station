@@ -1,0 +1,12 @@
+// FameSystems Space Station Greenhouse Cooling v1.0
+
+pin Sensor d0;
+pin Cooler d1;
+
+const TemperatureThreshold = 300;
+
+void Main() {
+    for(;;yield) {
+        Cooler.On = Sensor.Temperature >= TemperatureThreshold;
+    }
+}

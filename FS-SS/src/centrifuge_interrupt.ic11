@@ -1,0 +1,34 @@
+// FameSystems Space Station Centrifuge Interrupt v1.0
+
+const InterruptInterval = 600;
+
+void Main() {
+    for(;;yield) {
+		for (var p = 0; p < 5; p = p + 1) {
+			if (Pins[p].IsSet) {
+				Pins[p].Open = true;
+			}
+		}
+		
+		var anyError = 0;
+		while (anyError > 0) {
+			yield;
+			
+			anyError = 0;
+			
+			for (var p = 0; p < 5; p = p + 1) {
+				if (Pins[p].IsSet) {
+					anyError = anyError + Pins[p].Error;
+				}
+			}
+		}
+		
+		for (var p = 0; p < 5; p = p + 1) {
+			if (Pins[p].IsSet) {
+				Pins[p].Open = false;
+			}
+		}
+		 
+		sleep(InterruptInterval);
+    }
+}
