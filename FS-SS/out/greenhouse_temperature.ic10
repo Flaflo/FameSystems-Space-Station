@@ -1,0 +1,22 @@
+alias Sensor d0
+alias Cooler d1
+alias Heater d2
+beqz 1 21
+yield
+l r0 Sensor Temperature
+l r1 Cooler On
+sge r2 r0 300.15
+or r1 r1 r2
+sle r2 r0 298.15
+seqz r2 r2
+and r1 r1 r2
+s Cooler On r1
+l r1 Heater On
+sle r2 r0 298.15
+or r1 r1 r2
+sge r0 r0 294.15
+seqz r0 r0
+and r0 r1 r0
+s Heater On r0
+j 3
+j 9999
