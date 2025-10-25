@@ -1,4 +1,4 @@
-// FameSystems Space Station Centrifuge Export v1.0
+// FameSystems Space Station Centrifuge Export v2.0
 
 const PIN_COUNT = 5;
 const REAGENTS_EXPORT_THRESHOLD = 400;
@@ -7,52 +7,37 @@ void Main() {
     while (true) {
         yield;
 
-        if (ReagentsAtLeast(REAGENTS_EXPORT_THRESHOLD) == 0) {
+        var centrifugePin = FindNextCentrifgue(REAGENTS_EXPORT_THRESHOLD);
+        if (centrifugePin < 0) {
             continue;
-		}
+        }
 
-        SetCentrifugesOpen(true);
+        SetCentrifugeOpen(centrifugePin, 1);
 
         while (true) {
             yield;
 			
-            if (AnyReagentsLeft() == 0) {
+            if (Pins[centrifugePin].Reagents == 0) {
                 break;
-			}
+            }
         }
 
-        SetCentrifugesOpen(false);
+        SetCentrifugeOpen(centrifugePin, 0);
     }
 }
 
-void SetCentrifugesOpen(open) {
-    for (var p = 0; p < PIN_COUNT; p = p + 1) {
-        if (Pins[p].IsSet) {
-            Pins[p].Open = open;
-		}
+void SetCentrifugeOpen(pin, open) {
+    if (Pins[pin].IsSet) {
+        Pins[pin].Open = open;
     }
 }
 
-real ReagentsAtLeast(limit) {
-    var total = 0;
+real FindNextCentrifgue(limit) {
     for (var p = 0; p < PIN_COUNT; p = p + 1) {
-        if (Pins[p].IsSet) {
-            total = total + Pins[p].Reagents;
-            if (total >= limit) {
-                return 1;
-			}
+        if (Pins[p].IsSet & Pins[p].Reagents >= limit) {
+            return p;
         }
     }
 	
-    return 0;
-}
-
-real AnyReagentsLeft() {
-    for (var p = 0; p < PIN_COUNT; p = p + 1) {
-        if (Pins[p].IsSet & Pins[p].Reagents > 0) {
-            return 1;
-		}
-    }
-	
-    return 0;
+    return -1;
 }
