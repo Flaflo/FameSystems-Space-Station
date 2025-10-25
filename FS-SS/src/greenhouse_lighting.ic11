@@ -1,0 +1,27 @@
+// FameSystems Space Station Greenhouse Lighting v1.0
+// Author: Flaflo
+
+const PIN_COUNT = 5;
+
+const DAYLIGHT_DURATION = 720; // 12 Minutes
+const DARKNESS_DURATION = 360; // 6 Minutes
+
+void Main() {
+    while (true) {
+		SetLightingOn(true);
+		sleep(DAYLIGHT_DURATION);
+		
+		SetLightingOn(false);
+		sleep(DARKNESS_DURATION);
+    }
+}
+
+void SetLightingOn(on) {
+	for (var stationPin = 0; stationPin < PIN_COUNT; stationPin = stationPin + 1) {
+		if (!Pins[stationPin].IsSet) {
+			continue;
+		}
+		
+		Pins[stationPin].On = on;
+	}
+}

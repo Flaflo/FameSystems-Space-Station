@@ -8,7 +8,7 @@ void Main() {
     while (true) {
         yield;
 
-        var centrifugePin = FindNextCentrifgue(REAGENTS_EXPORT_THRESHOLD);
+        var centrifugePin = FindNextCentrifuge(REAGENTS_EXPORT_THRESHOLD);
         if (centrifugePin < 0) {
             continue;
         }
@@ -37,7 +37,7 @@ void SetCentrifugeOpen(p, open) {
 }
 
 // FindNextCentrifgue returns the next centrifuge pin that reaches the given limit or -1
-real FindNextCentrifgue(limit) {
+real FindNextCentrifuge(limit) {
     for (var p = 0; p < PIN_COUNT; p = p + 1) {
 		if (!Pins[p].IsSet) {
 			continue;
