@@ -1,6 +1,6 @@
 beqz 1 22
 yield
-push 400
+push 230
 jal 31
 pop r0
 slt r1 r0 0
@@ -33,19 +33,21 @@ pop r2
 push ra
 move r3 0
 slt r4 r3 5
-beqz r4 46
+beqz r4 48
 sdse r4 dr3
-l r5 dr3 Reagents
-sge r5 r5 r2
-and r4 r4 r5
-beqz r4 43
+seqz r4 r4
+beqz r4 40
+j 45
+l r4 dr3 Reagents
+sge r4 r4 r2
+beqz r4 45
 move r15 r3
-j 48
+j 50
 add r4 r3 1
 move r3 r4
 j 34
 move r15 -1
-j 48
+j 50
 pop ra
 push r15
 j ra
