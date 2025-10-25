@@ -12,7 +12,7 @@ void Main() {
             continue;
         }
 
-        SetCentrifugeOpen(centrifugePin, 1);
+        SetCentrifugeOpen(centrifugePin, true);
 
         while (true) {
             yield;
@@ -22,13 +22,13 @@ void Main() {
             }
         }
 
-        SetCentrifugeOpen(centrifugePin, 0);
+        SetCentrifugeOpen(centrifugePin, false);
     }
 }
 
-void SetCentrifugeOpen(pin, open) {
-    if (Pins[pin].IsSet) {
-        Pins[pin].Open = open;
+void SetCentrifugeOpen(p, open) {
+    if (Pins[p].IsSet) {
+        Pins[p].Open = open;
     }
 }
 
