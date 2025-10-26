@@ -1,5 +1,7 @@
-// FameSystems Space Station Solar System v2.0
+// FameSystems Space Station Solar System v2.1
 // Author: Flaflo
+
+const DEVICE_ID_SENSOR = "DLS.SOL";
 
 const DEVICE_ID_0 = "SOL.0";
 const DEVICE_ID_90 = "SOL.90";
@@ -9,18 +11,32 @@ const DEVICE_ID_270 = "SOL.270";
 const TYPE_PANEL_DUAL = "StructureSolarPanelDual";
 const TYPE_SENSOR_DAYLIGHT = "StructureDaylightSensor";
 
+const MODE_HORIZONTAL = 1;
+
 void Main() {
+	DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_SENSOR).Mode = MODE_HORIZONTAL;
+	
 	while (true) {
 		yield;
 		
-		var horizontal = DevicesOfType(TYPE_SENSOR_DAYLIGHT).Horizontal.Maximum;
-		var vertical = DevicesOfType(TYPE_SENSOR_DAYLIGHT).Vertical.Maximum;
+		var horizontal = DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_SENSOR).Horizontal.Maximum;
+		var vertical = DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_SENSOR).Vertical.Maximum;
+		
+		if (DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_SENSOR).Activate.Maximum <= 0) {
+			horizontal = 0;
+			vertical = 0;
+		}
 		
 		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_0).Horizontal = horizontal;
-		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_90).Horizontal = horizontal - 90;
-		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_180).Horizontal = horizontal - 180;
-		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_270).Horizontal = horizontal - 270;
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_0).Vertical = 90 - vertical;
 		
-        DevicesOfType(TYPE_PANEL_DUAL).Vertical = 90 - vertical;
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_90).Horizontal = horizontal - 90;
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_90).Vertical = 90 - vertical;
+		
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_180).Horizontal = horizontal - 180;
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_180).Vertical = 90 - vertical;
+		
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_270).Horizontal = horizontal - 270;
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_270).Vertical = 90 - vertical;
 	}
 }
