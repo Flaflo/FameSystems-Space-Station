@@ -3,19 +3,23 @@
 
 const PIN_COUNT = 5;
 
-const DAYLIGHT_DURATION = 720; // 12 Minutes
-const DARKNESS_DURATION = 360; // 6 Minutes
+// Durations in seconds
+const DAYLIGHT_DURATION = 720; // 12m
+const DARKNESS_DURATION = 360; // 6m
 
 void Main() {
     while (true) {
+		// Lighting phase
 		SetLightingOn(true);
 		sleep(DAYLIGHT_DURATION);
 		
+		// Darkness phase
 		SetLightingOn(false);
 		sleep(DARKNESS_DURATION);
     }
 }
 
+// SetLightingOn safely sets the On attribute on all station pins
 void SetLightingOn(on) {
 	for (var stationPin = 0; stationPin < PIN_COUNT; stationPin = stationPin + 1) {
 		if (!Pins[stationPin].IsSet) {

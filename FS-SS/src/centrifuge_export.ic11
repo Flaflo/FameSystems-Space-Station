@@ -2,6 +2,8 @@
 // Author: Flaflo
 
 const PIN_COUNT = 5;
+
+// Threshold in grams
 const REAGENTS_EXPORT_THRESHOLD = 100;
 
 void Main() {

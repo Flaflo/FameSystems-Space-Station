@@ -1,12 +1,15 @@
-alias Sensor d0
-s Sensor Mode 1
-beqz 1 11
+beqz 1 14
 yield
-l r0 Sensor Horizontal
-sub r0 r0 180
-sb -539224550 Horizontal r0
-l r0 Sensor Vertical
-sub r0 90 r0
+lb r0 1076425094 Horizontal Maximum
+lb r1 1076425094 Vertical Maximum
+sbn -539224550 783828809 Horizontal r0
+sub r2 r0 90
+sbn -539224550 708257051 Horizontal r2
+sub r2 r0 180
+sbn -539224550 -1201735080 Horizontal r2
+sub r0 r0 270
+sbn -539224550 1031821518 Horizontal r0
+sub r0 90 r1
 sb -539224550 Vertical r0
-j 2
+j 0
 j 9999

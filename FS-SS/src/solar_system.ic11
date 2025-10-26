@@ -1,19 +1,26 @@
-// FameSystems Space Station Solar System v1.0
+// FameSystems Space Station Solar System v2.0
 // Author: Flaflo
 
-pin Sensor d0;
+const DEVICE_ID_0 = "SOL.0";
+const DEVICE_ID_90 = "SOL.90";
+const DEVICE_ID_180 = "SOL.180";
+const DEVICE_ID_270 = "SOL.270";
 
-const SolarPanelType = "StructureSolarPanelDual";
-
-const SensorModeHorizontal = 1;
+const TYPE_PANEL_DUAL = "StructureSolarPanelDual";
+const TYPE_SENSOR_DAYLIGHT = "StructureDaylightSensor";
 
 void Main() {
-	Sensor.Mode = SensorModeHorizontal;
-		
-    while (true) {
+	while (true) {
 		yield;
 		
-        DevicesOfType(SolarPanelType).Horizontal = Sensor.Horizontal - 180;
-        DevicesOfType(SolarPanelType).Vertical = 90 - Sensor.Vertical;
-    }
+		var horizontal = DevicesOfType(TYPE_SENSOR_DAYLIGHT).Horizontal.Maximum;
+		var vertical = DevicesOfType(TYPE_SENSOR_DAYLIGHT).Vertical.Maximum;
+		
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_0).Horizontal = horizontal;
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_90).Horizontal = horizontal - 90;
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_180).Horizontal = horizontal - 180;
+		DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_270).Horizontal = horizontal - 270;
+		
+        DevicesOfType(TYPE_PANEL_DUAL).Vertical = 90 - vertical;
+	}
 }
