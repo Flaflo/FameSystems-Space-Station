@@ -1,11 +1,10 @@
 sbn -539224550 211675021 Mode 1
-beqz 1 26
+beqz 1 25
 yield
-lbn r0 -539224550 211675021 Horizontal Maximum
-lbn r1 -539224550 211675021 Vertical Maximum
-lbn r2 -539224550 211675021 Activate Maximum
-sle r2 r2 0
-beqz r2 10
+lbn r0 1076425094 211675021 Horizontal Maximum
+lbn r1 1076425094 211675021 Vertical Maximum
+sgt r2 r1 180
+beqz r2 9
 move r0 0
 move r1 0
 sbn -539224550 783828809 Horizontal r0

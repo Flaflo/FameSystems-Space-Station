@@ -19,10 +19,10 @@ void Main() {
 	while (true) {
 		yield;
 		
-		var horizontal = DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_SENSOR).Horizontal.Maximum;
-		var vertical = DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_SENSOR).Vertical.Maximum;
+		var horizontal = DevicesOfType(TYPE_SENSOR_DAYLIGHT).WithName(DEVICE_ID_SENSOR).Horizontal.Maximum;
+		var vertical = DevicesOfType(TYPE_SENSOR_DAYLIGHT).WithName(DEVICE_ID_SENSOR).Vertical.Maximum;
 		
-		if (DevicesOfType(TYPE_PANEL_DUAL).WithName(DEVICE_ID_SENSOR).Activate.Maximum <= 0) {
+		if (vertical > 180) {
 			horizontal = 0;
 			vertical = 0;
 		}
