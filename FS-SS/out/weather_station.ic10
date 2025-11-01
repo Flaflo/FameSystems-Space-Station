@@ -1,0 +1,135 @@
+alias Sensor d0
+alias Display d1
+alias Speaker d2
+alias DialMode d3
+alias DialVolume d4
+move r0 0
+move r1 0
+s Speaker Volume 100
+beqz 1 68
+yield
+mod r2 r0 4
+seq r2 r2 0
+beqz r2 33
+l r2 Sensor Mode
+seq r2 r2 1
+beqz r2 18
+push 18
+jal 79
+l r2 Sensor Mode
+seq r2 r2 2
+beqz r2 26
+seqz r2 r1
+beqz r2 26
+move r1 1
+push 12
+jal 69
+l r2 Sensor Mode
+seq r2 r2 0
+beqz r2 32
+beqz r1 32
+jal 75
+move r1 0
+move r0 0
+l r2 Sensor Mode
+seq r2 r2 1
+beqz r2 39
+s Display Mode 7
+l r2 Sensor NextWeatherEventTime
+s Display Setting r2
+l r2 Sensor Mode
+seq r2 r2 2
+beqz r2 52
+s Display Mode 10
+push 32
+push 77
+push 82
+push 79
+push 84
+push 83
+jal 86
+pop r2
+s Display Setting r2
+l r2 Sensor Mode
+seq r2 r2 0
+beqz r2 65
+s Display Mode 10
+push 32
+push 82
+push 65
+push 69
+push 76
+push 67
+jal 86
+pop r2
+s Display Setting r2
+add r2 r0 1
+move r0 r2
+j 8
+j 9999
+pop r3
+push ra
+s Speaker Mode r3
+s Speaker On 1
+pop ra
+j ra
+push ra
+s Speaker On 0
+pop ra
+j ra
+pop r3
+push ra
+s Speaker On 1
+s Speaker SoundAlert r3
+s Speaker On 0
+pop ra
+j ra
+pop r3
+pop r4
+pop r5
+pop r6
+pop r7
+pop r8
+push ra
+sle r9 r3 0
+beqz r9 96
+move r3 32
+sle r9 r4 0
+beqz r9 99
+move r4 32
+sle r9 r5 0
+beqz r9 102
+move r5 32
+sle r9 r6 0
+beqz r9 105
+move r6 32
+sle r9 r7 0
+beqz r9 108
+move r7 32
+sle r9 r8 0
+beqz r9 111
+move r8 32
+move r9 0
+mul r10 r9 256
+add r3 r10 r3
+move r9 r3
+mul r3 r9 256
+add r3 r3 r4
+move r9 r3
+mul r3 r9 256
+add r3 r3 r5
+move r9 r3
+mul r3 r9 256
+add r3 r3 r6
+move r9 r3
+mul r3 r9 256
+add r3 r3 r7
+move r9 r3
+mul r3 r9 256
+add r3 r3 r8
+move r9 r3
+move r15 r9
+j 132
+pop ra
+push r15
+j ra

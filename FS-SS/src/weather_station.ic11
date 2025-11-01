@@ -1,0 +1,106 @@
+// FameSystems Space Station Weather Station v1.0
+// Author: Flaflo
+
+pin Sensor d0;
+pin Display d1;
+pin Speaker d2;
+
+pin DialMode d3;
+pin DialVolume d4;
+
+// Display
+const MODE_STRING = 10;
+const MODE_SECONDS = 7;
+
+// Weather Station
+const MODE_NO_STORM = 0;
+const MODE_STORM_INCOMING = 1;
+const MODE_IN_STORM = 2;
+
+// Speaker
+const SOUND_STORM_INCOMING = 18;
+const SOUND_ALARM10 = 12;
+
+void Main() {
+	var ticks = 0;
+	var alerting = false;
+	
+	Speaker.Volume = 100;
+			
+    while (true) {
+		yield;
+		
+		if (ticks % 4 == 0) { // Every 2 seconds
+			if (Sensor.Mode == MODE_STORM_INCOMING) {
+				SoundAlert(SOUND_STORM_INCOMING);
+			}
+			if (Sensor.Mode == MODE_IN_STORM) {
+				if (!alerting) {
+					alerting = true;
+					StartLoopAlert(SOUND_ALARM10);
+				}
+			}
+			if (Sensor.Mode == MODE_NO_STORM) {
+				if (alerting) {
+					StopLoopAlert();
+					alerting = false;
+				}
+			}
+			
+			ticks = 0; // Prevent overflowing
+		}
+		
+		if (Sensor.Mode == MODE_STORM_INCOMING) {
+			Display.Mode = MODE_SECONDS;
+			Display.Setting = Sensor.NextWeatherEventTime;
+		}
+		if (Sensor.Mode == MODE_IN_STORM) {
+			Display.Mode = MODE_STRING;
+			Display.Setting = String(83,84,79,82,77,32); // STORM
+		}
+		if (Sensor.Mode == MODE_NO_STORM) {
+			Display.Mode = MODE_STRING;
+			Display.Setting = String(67,76,69,65,82,32); // CLEAR
+		}
+		
+		ticks = ticks + 1;
+    }
+}
+
+// StartLoopAlert sets the given sound as loop mode and turns on the speaker
+void StartLoopAlert(snd) {
+	Speaker.Mode = snd;
+	Speaker.On = true;
+}
+
+// StopLoopAlert simply stops the loop by turning of the speaker
+void StopLoopAlert() {
+	Speaker.On = false;
+}
+
+// SoundAlert plays one sound and turns of the speaker
+void SoundAlert(snd) {
+	Speaker.On = true;
+	Speaker.SoundAlert(snd);
+	Speaker.On = false;
+}
+
+// String creates a string from ASCII character codes
+real String(a, b, c, d, e, f) {
+    if (a <= 0) a = 32;
+    if (b <= 0) b = 32;
+    if (c <= 0) c = 32;
+    if (d <= 0) d = 32;
+    if (e <= 0) e = 32;
+    if (f <= 0) f = 32;
+
+    var x = 0;
+    x = x * 256 + a;
+    x = x * 256 + b;
+    x = x * 256 + c;
+    x = x * 256 + d;
+    x = x * 256 + e;
+    x = x * 256 + f;
+	
+    return x;
+}
